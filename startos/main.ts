@@ -73,7 +73,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
       effects,
       { imageId: 'element-web' },
       sdk.Mounts.of().mountVolume({
-        volumeId: 'config',
+        volume: sdk.volumes.config,
         subpath: 'config.json',
         mountpoint: '/app/config.json',
         readonly: true,
@@ -102,7 +102,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
     effects,
     { imageId: 'sygnal' },
     sdk.Mounts.of().mountVolume({
-      volumeId: 'config',
+      volume: sdk.volumes.config,
       subpath: 'sygnal',
       mountpoint: '/data',
       readonly: true,
@@ -152,11 +152,12 @@ export const main = sdk.setupMain(async ({ effects }) => {
     },
     ready: {
       display: i18n('Push Gateway'),
-      fn: () =>
+      fn: (signal) =>
         sdk.healthCheck.checkWebUrl(
           effects,
           `http://127.0.0.1:${pushPort}/health`,
           {
+            signal,
             successMessage: i18n('The push gateway is ready'),
             errorMessage: i18n('The push gateway is not ready'),
           },
